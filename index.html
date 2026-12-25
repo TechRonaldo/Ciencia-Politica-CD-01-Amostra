@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Ciência Política (Tópicos 9–11) — Edição Dourada</title>
+  <style>
+    :root {
+      --bg: #fdfaf3;
+      --bg-grad: radial-gradient(circle at top right, #fef3c7 0%, #fdfaf3 45%, #fffbeb 100%);
+      --surface: rgba(255, 255, 255, 0.90);
+      --surface-solid: #ffffff;
+      --surface-2: #fffdf5;
+      --text: #1c1917;
+      --muted: #78716c;
+      --border: #e7e0d0;
+      --gold: #f59e0b;
+      --gold-light: #facc15;
+      --gold-dark: #b45309;
+      --gold-deep: #92400e;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --shadow-sm: 0 8px 24px -8px rgba(180, 83, 9, 0.14);
+      --watermark: rgba(180, 83, 9, 0.045);
+    }
+    body.dark {
+      --bg: #0f0d08;
+      --bg-grad: radial-gradient(circle at top right, #292112 0%, #0f0d08 55%, #1c1507 100%);
+      --surface: rgba(28, 25, 23, 0.86);
+      --surface-solid: #1c1917;
+      --surface-2: #292524;
+      --text: #fefce8;
+      --muted: #a8a29e;
+      --border: #443926;
+      --shadow-sm: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+      --watermark: rgba(250, 204, 21, 0.04);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      padding: 40px;
+      transform: rotate(-18deg) scale(1.25);
+    }
+    .watermark span {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--watermark);
+      white-space: nowrap;
+      text-align: center;
+      user-select: none;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #facc15, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      box-shadow: 0 3px 0 var(--gold-deep);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-3d {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 0 var(--gold-deep);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+    .btn-3d:hover { filter: brightness(1.06); }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--gold-deep);
+    }
+    .btn-3d.bright {
+      background: linear-gradient(180deg, #facc15, #eab308);
+      color: #422006;
+      box-shadow: 0 4px 0 #a16207;
+    }
+    .btn-3d.bright:active { box-shadow: 0 1px 0 #a16207; }
+    .btn-3d.green {
+      background: linear-gradient(180deg, #22c55e, #16a34a);
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    .btn-3d.green:active { box-shadow: 0 1px 0 var(--green-dark); }
+    .btn-3d.red {
+      background: linear-gradient(180deg, #ef4444, #dc2626);
+      box-shadow: 0 4px 0 var(--red-dark);
+    }
+    .btn-3d.red:active { box-shadow: 0 1px 0 var(--red-dark); }
+    .btn-3d.ghost {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+    }
+    .btn-3d.ghost:active { box-shadow: 0 1px 0 var(--border); }
+    .btn-icon { padding: 8px 11px; border-radius: 12px; font-size: 15px; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 22px 16px 88px;
+    }
+    .hero-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      border-bottom: 4px solid var(--gold-dark);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-deep);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    body.dark .hero-tag { color: #fde047; }
+    .hero-title { font-size: 20px; font-weight: 900; letter-spacing: -0.3px; margin-bottom: 4px; }
+    .hero-sub { font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.45; margin-bottom: 14px; }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b45309, #f59e0b, #facc15);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(.22,1,.36,1);
+    }
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    /* Trilha Dourada em Zigue-Zague */
+    .trail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      padding: 8px 0 32px;
+      position: relative;
+    }
+    .node-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+    .node-row.left { transform: translateX(-76px); }
+    .node-row.mid-left { transform: translateX(-38px); }
+    .node-row.center { transform: translateX(0); }
+    .node-row.mid-right { transform: translateX(38px); }
+    .node-row.right { transform: translateX(76px); }
+    @media (max-width: 520px) {
+      .node-row.left { transform: translateX(-42px); }
+      .node-row.mid-left { transform: translateX(-21px); }
+      .node-row.mid-right { transform: translateX(21px); }
+      .node-row.right { transform: translateX(42px); }
+    }
+
+    .node-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 240px;
+    }
+    .node-btn {
+      width: 88px;
+      height: 82px;
+      border-radius: 28px;
+      border: 3px solid rgba(254, 249, 195, 0.7);
+      cursor: pointer;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      position: relative;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .node-btn:hover { filter: brightness(1.07); transform: translateY(-2px); }
+    .node-btn:active { transform: translateY(6px); }
+    .node-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--surface-solid);
+      color: var(--gold-deep);
+      border: 2px solid var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+    body.dark .node-badge { color: #fde047; }
+    .node-label {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+    .node-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .node-meta {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-deep);
+    }
+    body.dark .node-meta { color: #fde047; }
+
+    /* Modal moderno */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 8, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border);
+      border-bottom: 6px solid var(--gold-dark);
+      border-radius: 26px;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.45);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-size: 16px; font-weight: 900; }
+    .flashcard {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-bottom: 5px solid var(--gold);
+      border-radius: 22px;
+      padding: 28px 22px;
+      min-height: 230px;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .flashcard:hover { border-color: var(--gold-dark); }
+    .flashcard:active { transform: scale(0.99); }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+    body.dark .card-tag { color: #fde047; }
+    .card-text {
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+    .card-answer {
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+    .card-hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .modal-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .modal-controls.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 12px 16px 36px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark" id="watermark"></div>
+
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">👑</div>
+        <div>
+          <h1>Ciência Política III</h1>
+          <small>Cargo 11: Analista Legislativo – Registro e Redação</small>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill" title="Ofensiva">🔥 <span id="streakVal">0</span></div>
+        <div class="pill" title="XP">⚡ <span id="xpVal">0</span> XP</div>
+        <div class="pill" title="Dominados">🏆 <span id="masteredVal">0</span>/110</div>
+        <button class="btn-3d ghost btn-icon" id="soundBtn" title="Alternar som">🔊</button>
+        <button class="btn-3d ghost btn-icon" id="themeBtn" title="Modo claro/escuro">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-card">
+      <span class="hero-tag">Edição Dourada • 12 Blocos • 110 Flashcards</span>
+      <div class="hero-title">Estado, Formação do Brasil & História do Voto</div>
+      <div class="hero-sub">9 Teoria do Estado e formação dos Estados nacionais • 10 Formação do Estado brasileiro • 11 História do voto e dos partidos no Brasil.</div>
+      <div class="progress-row">
+        <span>Progresso Geral</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="actions-row">
+        <button class="btn-3d bright" id="quickReviewBtn">⚡ Revisão Rápida (10)</button>
+        <button class="btn-3d" id="reviewWrongBtn">🔁 Revisar Pendentes (<span id="pendingCount">0</span>)</button>
+        <button class="btn-3d ghost" id="cpfBtn">🪪 CPF Marca d'água</button>
+        <button class="btn-3d ghost" id="resetBtn">🗑️ Zerar</button>
+      </div>
+    </section>
+
+    <section class="trail" id="trail"></section>
+  </main>
+
+  <footer>
+    Progresso salvo localmente no navegador • PWA pronto (sw.js / manifest.json)
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Bloco</div>
+        <button class="btn-3d ghost btn-icon" id="closeModalBtn">✖</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="sessionBar"></div>
+      </div>
+      <div class="flashcard" id="flashcard">
+        <div class="card-tag" id="cardTag">Pergunta</div>
+        <div class="card-text" id="cardBody"></div>
+        <div class="card-hint" id="cardHint">Toque para revelar a resposta</div>
+      </div>
+      <div class="modal-controls" id="frontControls">
+        <button class="btn-3d" id="flipBtn">👀 Mostrar Resposta</button>
+        <button class="btn-3d ghost" id="skipBtn">⏭️ Pular</button>
+      </div>
+      <div class="modal-controls three" id="backControls" style="display:none;">
+        <button class="btn-3d red" id="againBtn">😓 Errei</button>
+        <button class="btn-3d bright" id="hardBtn">🤔 Quase (+5)</button>
+        <button class="btn-3d green" id="goodBtn">✅ Dominei (+10)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BLOCKS = [{"id": 1, "title": "Estado I: Elementos", "subtitle": "Teoria do Estado", "icon": "👑", "color": "#f59e0b", "shadow": "#b45309", "cards": [["Quais são os três elementos constitutivos clássicos do Estado moderno?", "Povo (elemento humano), território (base geográfica delimitada) e poder soberano (governo dotado de soberania interna e externa)."], ["Como Max Weber define o Estado moderno?", "Uma comunidade humana que reivindica com sucesso o monopólio do uso legítimo da força física dentro de um determinado território."], ["Qual a diferença entre povo, população e nação?", "Povo é o conjunto de cidadãos com vínculo jurídico-político ao Estado; população é o critério demográfico (habitantes); nação é uma comunidade unida por laços históricos, culturais e identitários."], ["O que significa soberania interna e soberania externa?", "Soberania interna é a supremacia do poder estatal sobre quaisquer outras autoridades em seu território; externa é a independência e igualdade jurídica perante outros Estados."], ["O que caracteriza a teoria organicista do Estado?", "Compara o Estado a um organismo vivo, no qual os indivíduos e instituições exercem funções interdependentes voltadas à preservação do todo."], ["Qual a diferença entre Estado de Direito e Estado Legal?", "O Estado Legal apenas se submete às leis que ele mesmo cria; o Estado de Direito submete-se a uma Constituição superior, garantindo direitos fundamentais e separação de Poderes."], ["O que define o Estado Democrático de Direito?", "A síntese entre o império da lei constitucional, a soberania popular, a proteção dos direitos humanos e a busca por justiça social."], ["O que é o Estado patrimonialista segundo a sociologia política?", "Modelo em que não há separação clara entre o patrimônio público e os bens privados do governante, gerando personalismo e apropriação estatal."], ["O que é o Estado burocrático-racional descrito por Max Weber?", "Estrutura impessoal regida por normas escritas, hierarquia definida, competência técnica, profissionalização e separação entre cargo e pessoa."], ["Qual a diferença entre Estado, Governo e Administração Pública?", "Estado é a entidade política permanente; Governo é a direção política transitória; Administração Pública é o aparato técnico-administrativo que executa políticas."]]}, {"id": 2, "title": "Estado II: Contrato", "subtitle": "Teorias Contratualistas", "icon": "📜", "color": "#eab308", "shadow": "#a16207", "cards": [["Qual o objetivo central das teorias contratualistas?", "Explicar a origem e a legitimidade do Estado e da autoridade política a partir de um pacto ou contrato social racional entre indivíduos."], ["Como Thomas Hobbes descreve o estado de natureza?", "Um estado de guerra de todos contra todos, marcado pela insegurança permanente, no qual a vida é 'solitária, pobre, sórdida, embrutecida e curta'."], ["Qual o papel do Leviatã na teoria política de Hobbes?", "Poder soberano absoluto criado pelo contrato social para garantir paz, segurança e ordem, concentrando a força em troca da renúncia à autotutela."], ["Como John Locke concebe o estado de natureza?", "Um estado de liberdade e igualdade relativa, regido pela lei natural, mas inconveniente pela falta de um juiz imparcial para proteger direitos naturais."], ["Quais são os direitos naturais inalienáveis em John Locke?", "Vida, liberdade e propriedade (incluindo os frutos do trabalho individual)."], ["O que justifica o direito de resistência em John Locke?", "A quebra do contrato social pelo governante quando este viola os direitos naturais dos cidadãos ou atua de modo tirânico."], ["O que é a vontade geral segundo Jean-Jacques Rousseau?", "A vontade coletiva orientada exclusivamente para o bem comum, distinta da simples soma das vontades particulares (vontade de todos)."], ["Qual a principal diferença entre a soberania em Hobbes e em Rousseau?", "Em Hobbes, a soberania é transferida a um governante absoluto; em Rousseau, é inalienável, indivisível e permanece no povo."], ["Como o contratualismo influenciou as Constituições modernas?", "Forneceu a base filosófica para o constitucionalismo, a limitação do poder estatal, a soberania popular e os direitos individuais."]]}, {"id": 3, "title": "Estados Nacionais I", "subtitle": "Formação Histórica", "icon": "🏰", "color": "#d97706", "shadow": "#92400e", "cards": [["Qual o marco histórico tradicional do surgimento do sistema moderno de Estados?", "A Paz de Vestfália (1648), que consolidou o princípio da soberania territorial e da não intervenção entre Estados europeus."], ["Que fatores impulsionaram a centralização política do absolutismo europeu?", "Declínio do feudalismo, expansão comercial e burguesa, necessidade de exércitos permanentes, burocracia fiscal unificada e guerras dinásticas."], ["Qual o papel da tributação na formação dos Estados nacionais (Charles Tilly)?", "Segundo a célebre tese de Tilly, 'a guerra fez o Estado e o Estado fez a guerra': conflitos exigiram impostos regulares e aparelhos administrativos estáveis."], ["O que significou a unificação jurídica e monetária nos Estados modernos?", "Substituição de leis e moedas feudais fragmentadas por um ordenamento jurídico único, tribunais reais e moeda nacional."], ["Qual foi a aliança social típica da formação das monarquias absolutistas?", "Aproximação entre o Rei e a burguesia comercial emergente, ambos interessados na superação da fragmentação feudal e da nobreza local."], ["O que caracteriza o Estado-nação em contraste com impérios dinásticos?", "A tentativa de fazer coincidir as fronteiras políticas do Estado com uma comunidade cultural, linguística e identitária compartilhada."], ["Como a Revolução Francesa (1789) transformou a ideia de Estado nacional?", "Deslocou a soberania do monarca para a Nação (cidadãos), consolidando o nacionalismo cívico e a igualdade jurídica."], ["O que foi o processo de unificação tardia de Itália e Alemanha no século XIX?", "Consolidação de Estados nacionais centralizados a partir de múltiplos reinos e principados fragmentados, impulsionada por nacionalismo e realpolitik."], ["Qual a importância da imprensa e da escolarização pública na construção nacional?", "Padronizaram línguas nacionais, difundiram símbolos e narrativas históricas comuns, criando o sentimento de 'comunidade imaginada' (Benedict Anderson)."]]}, {"id": 4, "title": "Estados Nacionais II", "subtitle": "Soberania e Modelos", "icon": "🌐", "color": "#facc15", "shadow": "#ca8a04", "cards": [["O que caracteriza o Estado liberal clássico (século XIX)?", "Abstenção estatal na economia (laissez-faire), proteção às liberdades individuais, propriedade privada e igualdade apenas formal perante a lei."], ["O que marcou a transição do Estado liberal para o Estado de Bem-Estar Social?", "As crises econômicas (como 1929), as guerras mundiais e a pressão operária levaram o Estado a intervir na economia e garantir direitos sociais."], ["O que define o Estado keynesiano?", "Uso ativo de política fiscal e gasto público para sustentar demanda agregada, reduzir desemprego e estabilizar ciclos econômicos."], ["O que caracteriza o Estado regulador contemporâneo?", "Em vez de atuar diretamente como produtor estatal, o Estado estabelece regras, fiscaliza mercados e protege usuários por meio de agências reguladoras."], ["O que é o Estado plurinacional?", "Modelo constitucional que reconhece oficialmente a existência de diversas nações e povos originários com identidades e direitos coletivos próprios dentro de um mesmo Estado."], ["Como a globalização desafia a soberania estatal clássica?", "Pela circulação transnacional de capitais, dados, cadeias produtivas, crises climáticas e normas internacionais que limitam a autonomia isolada dos governos."], ["O que diferencia Estado unitário de Estado federal?", "No unitário, há um único centro de poder político soberano e autônomo; no federal, a autonomia política é constitucionalmente repartida entre governo central e entes regionais."], ["O que é o Estado falido (failed state) na Ciência Política?", "Estado que perde a capacidade básica de manter o monopólio legítimo da força, exercer controle territorial e prestar serviços públicos essenciais."], ["Qual o impacto da transição digital sobre a soberania dos Estados?", "A disputa por dados, infraestrutura em nuvem, semicondutores e regulação de plataformas criou a agenda da soberania digital."]]}, {"id": 5, "title": "Brasil Colônia", "subtitle": "Formação do Estado BR", "icon": "⛵", "color": "#f59e0b", "shadow": "#b45309", "cards": [["Qual foi a lógica política da colonização portuguesa no Brasil?", "Exploração econômica voltada ao mercado externo (pacto colonial), baseada em grande propriedade monocultora e trabalho escravizado."], ["O que foram as Capitanias Hereditárias (1534)?", "Tentativa inicial da Coroa portuguesa de descentralizar a colonização e a defesa do território transferindo lotes a donatários privados."], ["Por que o Governo-Geral foi criado em 1548?", "Para centralizar a administração colonial, coordenar a defesa, ampliar a arrecadação e compensar o fracasso da maioria das capitanias."], ["Qual o papel das Câmaras Municipais no período colonial?", "Eram os principais órgãos de poder local, controladas pelos 'homens bons' (grandes proprietários), exercendo funções administrativas, fiscais e judiciais."], ["Qual a importância da vinda da Família Real portuguesa em 1808?", "Transferiu a sede do Império para o Rio de Janeiro, criando tribunais, ministérios, imprensa régia, Banco do Brasil e elevando o Brasil à condição de Reino Unido."], ["O que significou a abertura dos portos às nações amigas (1808)?", "Rompeu o monopólio comercial do pacto colonial e integrou economicamente o Brasil ao comércio internacional, sobretudo britânico."], ["Por que a Independência do Brasil (1822) foi considerada conservadora?", "Foi conduzida pelo próprio herdeiro da dinastia portuguesa (D. Pedro I), preservando a monarquia, a unidade territorial e a estrutura escravista."], ["O que diferencia o processo de independência brasileiro do hispano-americano?", "O Brasil manteve a unidade territorial sob regime monárquico; a América espanhola fragmentou-se em diversas repúblicas."], ["Qual a herança patrimonialista do período colonial na formação estatal?", "A confusão entre interesses públicos e privados, a forte dependência do Estado em relação às elites agrárias e o acesso privilegiado a cargos."], ["O que foram as Ordenações Filipinas no Brasil colonial e imperial?", "Conjunto de leis portuguesas que vigoraram no Brasil por séculos, estruturando o direito civil, penal e processual até a codificação nacional."]]}, {"id": 6, "title": "Império (1822-1889)", "subtitle": "Estado Imperial Brasileiro", "icon": "🏛️", "color": "#eab308", "shadow": "#a16207", "cards": [["Como foi elaborada a Constituição de 1824?", "Foi outorgada (imposta) por D. Pedro I após a dissolução da Assembleia Constituinte de 1823."], ["Qual a singularidade do Poder Moderador na Constituição de 1824?", "Quarto poder privativo do Imperador, acima do Executivo, Legislativo e Judiciário, permitindo dissolver a Câmara e nomear ministros."], ["Qual a forma de Estado adotada no Império brasileiro?", "Estado unitário centralizado, dividido em províncias cujos presidentes eram nomeados pelo governo central."], ["O que foi o Ato Adicional de 1834?", "Reforma constitucional que criou as Assembleias Legislativas provinciais, extinguiu o Conselho de Estado e instituiu a Regência Una."], ["O que foi a Lei Interpretativa do Ato Adicional (1840)?", "Reverteu parte da descentralização regencial, reforçando novamente o controle do poder central sobre as províncias."], ["Qual o papel da Guarda Nacional criada em 1831?", "Força armada formada por proprietários rurais e elites locais para conter revoltas e garantir a ordem interna — origem histórica do coronelismo."], ["Por que a estabilidade política do Segundo Reinado apoiou-se no Estado escravista?", "A elite cafeeira e açucareira sustentava o trono em troca da manutenção da ordem social, da unidade territorial e da proteção ao regime escravocrata."], ["O que significou a criação do cargo de Presidente do Conselho de Ministros (1847)?", "Estruturou o chamado 'parlamentarismo às avessas', no qual o gabinete respondia tanto ao Imperador quanto à Câmara."], ["Quais os três pilares que desgastaram e levaram à queda do Império em 1889?", "A questão militar, a questão religiosa e a questão abolicionista (perda de apoio dos grandes proprietários após a Lei Áurea)."]]}, {"id": 7, "title": "República & Vargas", "subtitle": "1889 a 1945", "icon": "⚙️", "color": "#d97706", "shadow": "#92400e", "cards": [["Quais as mudanças estruturais da Constituição de 1891?", "Instituiu a República, o presidencialismo, o federalismo, a separação entre Igreja e Estado e o bicameralismo."], ["Qual a principal característica do federalismo na Primeira República (1889-1930)?", "Federalismo altamente descentralizado e oligárquico, dominado pelos estados mais ricos (especialmente São Paulo e Minas Gerais)."], ["O que foi a Revolução de 1930 na formação do Estado brasileiro?", "Rompeu a hegemonia das oligarquias cafeeiras e iniciou um ciclo de centralização estatal, industrialização e intervenção econômica."], ["Qual foi o papel do DASP (Departamento Administrativo do Serviço Público)?", "Criado em 1938, introduziu os primeiros esforços sistemáticos de reforma burocrática, mérito e concurso público no Estado brasileiro."], ["O que marcou a Constituição de 1934?", "Incorporou direitos trabalhistas, voto feminino, Justiça Eleitoral e maior intervenção estatal na ordem econômica e social."], ["O que caracterizou o Estado Novo (1937-1945)?", "Regime autoritário centralizador, fechamento do Congresso, nomeação de interventores nos estados e Constituição outorgada (Polaca)."], ["Qual a relevância do corporativismo varguista?", "Subordinou sindicatos de trabalhadores e empregadores ao controle do Ministério do Trabalho, combinando concessão de direitos com tutela estatal."], ["O que é a 'substituição de importações' iniciada no pós-1930?", "Estratégia estatal de fomentar a indústria nacional interna (como CSN e Vale) para reduzir a dependência de bens manufaturados importados."], ["Como a Era Vargas transformou a relação entre União e estados?", "Substituiu a autonomia oligárquica estadual por uma forte centralização administrativa, fiscal e política na União."]]}, {"id": 8, "title": "Estado Contemporâneo", "subtitle": "1946 até a CF/88", "icon": "⚖️", "color": "#facc15", "shadow": "#ca8a04", "cards": [["O que caracterizou o Estado na República de 1946?", "Redemocratização, retorno da separação de Poderes, federalismo e expansão do Estado desenvolvimentista (ex.: Plano de Metas de JK)."], ["Qual a característica do Estado durante o Regime Militar (1964-1985)?", "Centralização autoritária no Executivo federal, restrição de liberdades políticas e modernização burocrático-econômica com forte presença estatal."], ["O que foi o Decreto-Lei 200/1967 na reforma administrativa?", "Buscou descentralizar a gestão por meio da administração indireta (autarquias, empresas públicas e sociedades de economia mista)."], ["Qual o principal sentido da Constituição de 1988 para o Estado brasileiro?", "Consolidou o Estado Democrático de Direito, ampliou direitos sociais e políticos, fortaleceu o federalismo e criou órgãos autônomos de controle."], ["O que significou a Reforma Gerencial do Estado nos anos 1990 (Bresser-Pereira)?", "Transição do modelo burocrático rígido para a gestão orientada a resultados, eficiência, privatizações e criação de agências reguladoras."], ["O que estabelece o princípio do federalismo cooperativo na CF/88?", "Compartilhamento de competências e recursos entre União, estados, DF e municípios para efetivar políticas públicas universais."], ["Por que o orçamento público e os órgãos de controle ganharam centralidade pós-1988?", "Para garantir responsabilidade fiscal, transparência, combate à corrupção e prestação de contas (accountability) democrática."], ["Qual a relevância do serviço público profissional para o Legislativo brasileiro?", "Assegura memória institucional, rigor técnico, impessoalidade e fidedignidade nos atos e registros parlamentares."], ["O que é o desafio da eficiência e da legitimidade no Estado contemporâneo?", "Equilibrar sustentabilidade fiscal, qualidade dos serviços públicos, transparência digital e participação cidadã."]]}, {"id": 9, "title": "Voto I: Império/1ª Rep.", "subtitle": "História do Voto e Partidos", "icon": "🗳️", "color": "#f59e0b", "shadow": "#b45309", "cards": [["Como funcionava o voto na Constituição imperial de 1824?", "Era indireto (dois graus: votantes e eleitores), aberto (não secreto), masculino e censitário (exigia renda mínima anual)."], ["Quais grupos eram excluídos do direito de voto no Império?", "Mulheres, menores de idade, pessoas escravizadas, religiosos sob voto de obediência e cidadãos que não atingissem a renda mínima."], ["O que foram os dois grandes partidos do Segundo Reinado?", "Partido Conservador (saquaremas) e Partido Liberal (luzias), ambos representantes das elites agrárias e com pouca diferença social entre si."], ["O que significa a expressão 'nada mais parecido com um saquarema do que um luzia no poder'?", "Aponta que conservadores e liberais alternavam-se no governo sem promover reformas sociais profundas, divergindo mais no acesso ao poder."], ["O que estabeleceu a Lei Saraiva (1881)?", "Tornou a eleição direta, manteve o voto censitário e instituiu a proibição do voto dos analfabetos — reduzindo drasticamente o eleitorado brasileiro."], ["Por que o voto permaneceu restrito na Primeira República (1889-1930)?", "A CF/1891 aboliu o voto censitário, mas manteve o voto aberto, a exclusão de mulheres e analfabetos, permitindo amplas fraudes."], ["O que eram os Partidos Republicanos Estaduais (PRP, PRM etc.)?", "Legendas regionalizadas e sem caráter nacional que dominavam a política de cada estado durante a República Velha."], ["O que era a 'eleição a bico de pena' na Primeira República?", "Prática fraudulenta em que mesas eleitorais falsificavam atas e inventavam resultados favoráveis aos chefes políticos locais."], ["Qual era o papel da Comissão de Verificação de Poderes no Congresso da 1ª República?", "Aprovar ou anular diplomas de deputados eleitos (prática conhecida como 'degola'), eliminando oposicionistas do Legislativo."]]}, {"id": 10, "title": "Voto II: 1932 a 1964", "subtitle": "Justiça Eleitoral e 1946", "icon": "📋", "color": "#eab308", "shadow": "#a16207", "cards": [["Quais foram as três grandes inovações do Código Eleitoral de 1932?", "Voto secreto, voto feminino e criação da Justiça Eleitoral para organizar, fiscalizar e julgar as eleições."], ["Quando o voto feminino passou a ser plenamente obrigatório no Brasil?", "Consolidado constitucionalmente em 1934 (para mulheres que exerciam função pública remunerada) e generalizado de forma plena em 1946."], ["O que foi o sistema de partidos nacionais criado em 1945-1946?", "Pela primeira vez no Brasil, os partidos passaram a ter caráter nacional, liderados por PSD, UDN e PTB."], ["Qual era a base social e política do PSD na República de 1946?", "Partido de centro-conservador ligado a antigas elites rurais, governadores e estrutura burocrática herdada do Estado Novo."], ["Qual era a base social e ideológica da UDN?", "Partido de oposição ao varguismo, defensor do liberalismo econômico, moralismo administrativo e forte apoio em setores urbanos médios."], ["Qual era o perfil do PTB (Partido Trabalhista Brasileiro)?", "Criado a partir dos sindicatos ligados ao Ministério do Trabalho varguista, com base operária urbana e plataforma nacional-trabalhista."], ["O que ocorreu com o Partido Comunista Brasileiro (PCB) em 1947?", "Teve seu registro cassado pela Justiça Eleitoral no contexto da Guerra Fria, voltando à ilegalidade."], ["O que foi o voto proporcional adotado amplamente na República de 1946?", "Sistema eleitoral para deputados e vereadores que distribui cadeiras proporcionalmente aos votos recebidos pelos partidos."], ["O que gerou a instabilidade partidária no final da República de 1946?", "Fragmentação crescente, polarização ideológica, ausência de disciplina partidária rígida e crises recorrentes entre Executivo e Legislativo."]]}, {"id": 11, "title": "Voto III: 1964 a 1985", "subtitle": "Bipartidarismo Militar", "icon": "🛡️", "color": "#d97706", "shadow": "#92400e", "cards": [["O que determinou o Ato Institucional nº 2 (AI-2) de 1965?", "Extinguiu todos os partidos políticos existentes desde 1945 e impôs eleições indiretas para Presidente da República."], ["Quais os dois partidos criados após o AI-2 no bipartidarismo brasileiro?", "ARENA (Aliança Renovadora Nacional, governista) e MDB (Movimento Democrático Brasileiro, oposição consentida)."], ["Como eram realizadas as eleições presidenciais no regime militar?", "De forma indireta, por meio de um Colégio Eleitoral controlado pela base governista."], ["O que foi o 'Pacote de Abril' de 1977?", "Conjunto de medidas casuísticas que criou os 'senadores biônicos' (eleitos indiretamente) e alterou regras de representação para conter o crescimento do MDB."], ["O que foi a sublegenda criada durante o regime militar?", "Permitia que o mesmo partido lançasse até três candidatos em eleições majoritárias, somando seus votos para evitar cisões na ARENA."], ["Qual foi o objetivo político da Reforma Partidária de 1979?", "Extinguir o bipartidarismo (ARENA e MDB) para fragmentar a oposição em múltiplos partidos e viabilizar a abertura 'lenta, gradual e segura'."], ["Quais os principais partidos surgidos com a reforma de 1979?", "PDS (sucessor da ARENA), PMDB (sucessor do MDB), PT, PDT, PTB e PP."], ["O que foi o movimento das Diretas Já (1983-1984)?", "Grande mobilização popular nacional em favor da Emenda Dante de Oliveira, que propunha o retorno das eleições diretas para Presidente."], ["Qual foi o resultado da eleição presidencial de 1985 no Colégio Eleitoral?", "Vitória da chapa Tancredo Neves / José Sarney (Aliança Democrática), encerrando o ciclo de governos militares."]]}, {"id": 12, "title": "Voto IV: 1985 a Hoje", "subtitle": "Democracia e Urna Eletrônica", "icon": "✨", "color": "#facc15", "shadow": "#ca8a04", "cards": [["Quais as grandes expansões do direito de voto promovidas entre 1985 e 1988?", "A EC 25/1985 devolveu o voto aos analfabetos (facultativo) e a CF/88 estendeu o voto facultativo aos jovens de 16 e 17 anos."], ["O que estabeleceu o art. 17 da CF/88 sobre os partidos políticos?", "Liberdade de criação, fusão e extinção, desde que respeitados o regime democrático, o caráter nacional e a prestação de contas à Justiça Eleitoral."], ["Qual foi o impacto da urna eletrônica implantada no Brasil em 1996?", "Eliminou fraudes clássicas de contagem manual, acelerou a apuração nacional e reduziu drasticamente votos brancos e nulos por erro de preenchimento."], ["Qual o objetivo do plebiscito de 1993 previsto no ADCT?", "Permitir ao eleitorado escolher entre República ou Monarquia e entre Presidencialismo ou Parlamentarismo (venceram República e Presidencialismo)."], ["O que mudou com a Emenda da Reeleição (EC 16/1997)?", "Autorizou uma reeleição consecutiva para Presidente, Governadores e Prefeitos."], ["O que estabeleceu a proibição de coligações em eleições proporcionais (EC 97/2017)?", "Impediu partidos de se unirem apenas para somar votos nas eleições de deputados e vereadores, reduzindo distorções de representação."], ["O que é a cláusula de desempenho progressiva introduzida pela EC 97/2017?", "Condiciona o acesso ao Fundo Partidário e à propaganda gratuita em rádio/TV ao alcance de percentuais mínimos de votos ou cadeiras."], ["Como a proibição do financiamento empresarial de campanhas (2015) alterou as eleições?", "Aumentou o papel central do financiamento público (Fundo Partidário e Fundo Eleitoral/FEFC) e de doações de pessoas físicas."], ["Qual o papel das cotas de gênero e ações afirmativas eleitorais no Brasil?", "Promover maior participação política de mulheres e pessoas negras por meio de percentuais mínimos de candidaturas e recursos de campanha."]]}];
+    const STORAGE_KEY = "cienciapol_al_rr_gold_v3";
+    const TOTAL_CARDS = 110;
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      xp: 0,
+      streak: 1,
+      lastStudyDate: new Date().toISOString().slice(0, 10),
+      mastered: {},
+      reviewQueue: [],
+      dark: false,
+      sound: true,
+      cpfMasked: "***.456.789-**"
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function maskCPF(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (digits.length === 11) {
+        return "***." + digits.slice(3, 6) + "." + digits.slice(6, 9) + "-**";
+      }
+      return "***.456.789-**";
+    }
+
+    function renderWatermark() {
+      const wm = document.getElementById("watermark");
+      wm.innerHTML = "";
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement("span");
+        s.textContent = "CPF: " + state.cpfMasked + " • USO PESSOAL";
+        wm.appendChild(s);
+      }
+    }
+
+    function playTone(freq, duration, type = "sine") {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function updateStreakOnAction() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastStudyDate !== today) {
+        const prev = new Date(state.lastStudyDate);
+        const curr = new Date(today);
+        const diff = Math.round((curr - prev) / 86400000);
+        state.streak = diff === 1 ? state.streak + 1 : 1;
+        state.lastStudyDate = today;
+      }
+    }
+
+    function getAllCards() {
+      const all = [];
+      BLOCKS.forEach(b => {
+        b.cards.forEach((c, idx) => {
+          all.push({
+            id: `${b.id}-${idx}`,
+            blockId: b.id,
+            blockTitle: b.title,
+            q: c[0],
+            a: c[1]
+          });
+        });
+      });
+      return all;
+    }
+
+    function updateStats() {
+      const masteredCount = Object.keys(state.mastered).length;
+      const pct = ((masteredCount / TOTAL_CARDS) * 100).toFixed(1);
+      document.getElementById("xpVal").textContent = state.xp;
+      document.getElementById("streakVal").textContent = state.streak;
+      document.getElementById("masteredVal").textContent = masteredCount;
+      document.getElementById("pendingCount").textContent = state.reviewQueue.length;
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressPct").textContent = Math.round(pct) + "%";
+      document.getElementById("soundBtn").textContent = state.sound ? "🔊" : "🔇";
+      document.getElementById("themeBtn").textContent = state.dark ? "☀️" : "🌙";
+      document.body.classList.toggle("dark", state.dark);
+    }
+
+    function renderTrail() {
+      const trail = document.getElementById("trail");
+      trail.innerHTML = "";
+      const pattern = ["center", "mid-right", "right", "mid-right", "center", "mid-left", "left", "mid-left"];
+      BLOCKS.forEach((b, i) => {
+        const row = document.createElement("div");
+        row.className = "node-row " + pattern[i % pattern.length];
+        const done = b.cards.filter((_, idx) => state.mastered[`${b.id}-${idx}`]).length;
+        const pct = Math.round((done / b.cards.length) * 100);
+        row.innerHTML = `
+          <div class="node-wrap">
+            <button class="node-btn" style="background:linear-gradient(145deg, ${b.color}, ${b.shadow}); box-shadow:0 7px 0 ${b.shadow}, 0 12px 24px -8px rgba(180,83,9,0.35);" data-block="${b.id}">
+              ${b.icon}
+              <span class="node-badge">${b.id}</span>
+            </button>
+            <div class="node-label">${b.title}</div>
+            <div class="node-sub">${b.subtitle}</div>
+            <div class="node-meta">${done}/${b.cards.length} • ${pct}%</div>
+          </div>
+        `;
+        row.querySelector("button").addEventListener("click", () => startBlock(b.id));
+        trail.appendChild(row);
+      });
+    }
+
+    let session = { title: "", cards: [], index: 0, flipped: false };
+
+    function openSession(title, cards) {
+      if (!cards.length) {
+        alert("Nenhum card disponível nesta seleção.");
+        return;
+      }
+      session = { title, cards, index: 0, flipped: false };
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBackdrop").classList.add("open");
+      renderCard();
+    }
+
+    function startBlock(blockId) {
+      const b = BLOCKS.find(x => x.id === blockId);
+      const cards = b.cards.map((c, idx) => ({
+        id: `${b.id}-${idx}`,
+        blockTitle: b.title,
+        q: c[0],
+        a: c[1]
+      }));
+      playTone(520, 0.08);
+      openSession(`${b.icon} Bloco ${b.id}: ${b.title}`, cards);
+    }
+
+    function renderCard() {
+      const c = session.cards[session.index];
+      const pct = (session.index / session.cards.length) * 100;
+      document.getElementById("sessionBar").style.width = pct + "%";
+      const tag = document.getElementById("cardTag");
+      const body = document.getElementById("cardBody");
+      const hint = document.getElementById("cardHint");
+      const fc = document.getElementById("frontControls");
+      const bc = document.getElementById("backControls");
+
+      if (!session.flipped) {
+        tag.textContent = `${c.blockTitle} • Card ${session.index + 1}/${session.cards.length}`;
+        body.className = "card-text";
+        body.textContent = c.q;
+        hint.textContent = "Toque no card para revelar a resposta";
+        fc.style.display = "grid";
+        bc.style.display = "none";
+      } else {
+        tag.textContent = "RESPOSTA";
+        body.className = "card-answer";
+        body.textContent = c.a;
+        hint.textContent = "Como você se saiu?";
+        fc.style.display = "none";
+        bc.style.display = "grid";
+      }
+    }
+
+    function flipCard() {
+      session.flipped = !session.flipped;
+      playTone(session.flipped ? 660 : 440, 0.07);
+      renderCard();
+    }
+
+    function nextCard() {
+      session.index++;
+      session.flipped = false;
+      if (session.index >= session.cards.length) {
+        document.getElementById("sessionBar").style.width = "100%";
+        playTone(784, 0.12);
+        setTimeout(() => playTone(988, 0.18), 110);
+        document.getElementById("modalBackdrop").classList.remove("open");
+        saveState();
+        updateStats();
+        renderTrail();
+        return;
+      }
+      renderCard();
+    }
+
+    function gradeCard(level) {
+      const c = session.cards[session.index];
+      updateStreakOnAction();
+      if (level === "good") {
+        state.mastered[c.id] = true;
+        state.reviewQueue = state.reviewQueue.filter(id => id !== c.id);
+        state.xp += 10;
+        playTone(880, 0.12);
+      } else if (level === "hard") {
+        state.xp += 5;
+        if (!state.reviewQueue.includes(c.id)) state.reviewQueue.push(c.id);
+        playTone(587, 0.1);
+      } else {
+        delete state.mastered[c.id];
+        if (!state.reviewQueue.includes(c.id)) state.reviewQueue.push(c.id);
+        playTone(260, 0.16, "triangle");
+      }
+      saveState();
+      updateStats();
+      nextCard();
+    }
+
+    document.getElementById("flashcard").addEventListener("click", flipCard);
+    document.getElementById("flipBtn").addEventListener("click", flipCard);
+    document.getElementById("skipBtn").addEventListener("click", nextCard);
+    document.getElementById("againBtn").addEventListener("click", () => gradeCard("again"));
+    document.getElementById("hardBtn").addEventListener("click", () => gradeCard("hard"));
+    document.getElementById("goodBtn").addEventListener("click", () => gradeCard("good"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      updateStats();
+      renderTrail();
+    });
+
+    document.getElementById("quickReviewBtn").addEventListener("click", () => {
+      const all = getAllCards();
+      const shuffled = all.sort(() => Math.random() - 0.5).slice(0, 10);
+      openSession("⚡ Revisão Rápida (10 cards)", shuffled);
+    });
+
+    document.getElementById("reviewWrongBtn").addEventListener("click", () => {
+      const all = getAllCards();
+      const pend = all.filter(c => state.reviewQueue.includes(c.id));
+      openSession("🔁 Revisão de Pendentes", pend);
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.dark = !state.dark;
+      saveState();
+      updateStats();
+    });
+
+    document.getElementById("soundBtn").addEventListener("click", () => {
+      state.sound = !state.sound;
+      saveState();
+      updateStats();
+      playTone(600, 0.08);
+    });
+
+    document.getElementById("cpfBtn").addEventListener("click", () => {
+      const input = prompt("Digite seu CPF (será exibido apenas mascarado na marca d'água):", "");
+      if (input !== null && input.trim() !== "") {
+        state.cpfMasked = maskCPF(input);
+        saveState();
+        renderWatermark();
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Deseja zerar todo o progresso, XP e ofensiva?")) {
+        state = {
+          xp: 0,
+          streak: 1,
+          lastStudyDate: new Date().toISOString().slice(0, 10),
+          mastered: {},
+          reviewQueue: [],
+          dark: state.dark,
+          sound: state.sound,
+          cpfMasked: state.cpfMasked
+        };
+        saveState();
+        updateStats();
+        renderTrail();
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderWatermark();
+    updateStats();
+    renderTrail();
+  </script>
+</body>
+</html>
